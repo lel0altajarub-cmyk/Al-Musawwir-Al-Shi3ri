@@ -14,5 +14,9 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: node --check app.js
+      - name: Check transcription worker syntax
+        run: node --input-type=module --check < transcriber.worker.js
       - name: Validate web app manifest
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
+      - name: Check required app files
+        run: test -s index.html && test -s styles.css && test -s transcriber.worker.js
