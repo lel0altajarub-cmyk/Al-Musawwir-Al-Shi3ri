@@ -1,0 +1,12 @@
+{
+  "name": "المُصوِّر الشعري",
+  "short_name": "المصوّر الشعري",
+  "description": "مساحة لإعداد القصائد ومشاهدها الصوتية والبصرية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171411",
+  "theme_color": "#211b17"
+}
