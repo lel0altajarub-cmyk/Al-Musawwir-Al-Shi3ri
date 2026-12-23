@@ -4,61 +4,81 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#211b17">
-  <meta name="description" content="المصوّر الشعري — مساحة لإعداد القصائد ومشاهدها الصوتية والبصرية">
+  <meta name="description" content="المصوّر الشعري — حوّل القصيدة إلى تجربة مرئية ومسموعة">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
   <title>المُصوِّر الشعري</title>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-mark">م</span><div><h1>المُصوِّر الشعري</h1><p>من القصيدة إلى مشهدٍ يُروى</p></div></div>
-    <button id="newProjectBtn" class="button button-outline">＋ قصيدة جديدة</button>
+    <a class="brand" href="./" aria-label="المصور الشعري">
+      <span class="brand-mark">م</span>
+      <span><strong>المُصوِّر الشعري</strong><small>من القصيدة إلى مشهدٍ يُروى</small></span>
+    </a>
+    <span class="local-tag"><i></i> مساحة عملك</span>
   </header>
+
   <main class="shell">
-    <section class="intro">
-      <span class="eyebrow">استوديو القصيدة</span>
-      <h2>اصنع للبيت الشعري مشهده.</h2>
-      <p>أدخل القصيدة وتسجيلها، ثم اربط كل بيت بمعناه ومشهده وتوقيته. تُحفظ أعمالك على هذا الجهاز.</p>
+    <section class="hero">
+      <span class="eyebrow">استوديو صناعة الفيديو الشعري</span>
+      <h1>قصيدتك تستحقّ<br><em>أن تُرى كما تُسمَع.</em></h1>
+      <p>أرسل التسجيل أو الفيديو، أو ضع رابط المقطع. أضف كلمات القصيدة إن كانت لديك؛ وسنجهّز مساحة العمل لبقية مراحل الإنتاج.</p>
     </section>
 
-    <section class="panel project-panel">
-      <div class="section-heading"><div><span class="step">01</span><h2>بيانات القصيدة</h2></div><span class="save-state" id="saveState">محفوظ محلياً</span></div>
-      <div class="fields">
-        <label>عنوان القصيدة<input id="poemTitle" placeholder="مثلاً: معلّقة طرفة بن العبد"></label>
-        <label>الشاعر<input id="poetName" placeholder="اسم الشاعر"></label>
+    <section class="panel intake-panel">
+      <div class="panel-heading">
+        <div><span class="step">01</span><div><h2>أرسل مصدر القصيدة</h2><p>اختر طريقة واحدة لإرسال المصدر.</p></div></div>
       </div>
-      <label class="full-label">التسجيل الصوتي الأصلي
-        <input id="audioInput" type="file" accept="audio/*">
+
+      <label class="upload-zone" for="sourceFile" id="uploadZone">
+        <span class="upload-icon">＋</span>
+        <strong>اضغط لاختيار ملف صوتي أو فيديو</strong>
+        <span class="muted">MP3 · WAV · M4A · MP4 · MOV · وغيرها</span>
+        <span class="file-name" id="fileName">لم يتم اختيار ملف بعد</span>
+        <input id="sourceFile" type="file" accept="audio/*,video/*">
       </label>
-      <audio id="audioPlayer" controls hidden></audio>
-      <p class="hint">لن نقتطع التسجيل أو نعدّله. أضفه هنا للاستماع إليه أثناء ترتيب الأبيات.</p>
-    </section>
 
-    <section class="panel">
-      <div class="section-heading"><div><span class="step">02</span><h2>أبيات القصيدة</h2></div><span id="verseCount" class="count">0 أبيات</span></div>
-      <p class="hint">أضف الأبيات بالترتيب كما وردت في القصيدة. يمكنك تعديلها لاحقاً.</p>
-      <div id="versesList" class="verses-list"></div>
-      <button id="addVerseBtn" class="button button-gold button-wide">＋ إضافة بيت</button>
-    </section>
+      <div class="or-divider"><span>أو</span></div>
 
-    <section class="panel">
-      <div class="section-heading"><div><span class="step">03</span><h2>مشهد كل بيت</h2></div></div>
-      <p class="hint">اختر البيت، ثم أضف شرحاً ومفردات ومشهداً بصرياً وتوقيت ظهوره.</p>
-      <div id="sceneEditor" class="scene-editor empty-state">أضف بيتاً أولاً حتى تبدأ بإعداد مشهده.</div>
-    </section>
+      <label class="field-label" for="youtubeUrl">رابط يوتيوب
+        <input id="youtubeUrl" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=...">
+      </label>
 
-    <section class="panel tools-panel">
-      <div class="section-heading"><div><span class="step">04</span><h2>حفظ المشروع ونقله</h2></div></div>
-      <p class="hint">يمكنك تنزيل نسخة احتياطية من القصيدة وملفاتها المرفقة، ثم استيرادها لاحقاً على هذا الجهاز أو جهاز آخر.</p>
-      <div class="action-row">
-        <button id="exportBtn" class="button button-gold">تنزيل نسخة المشروع</button>
-        <label class="button button-outline file-button">استيراد مشروع<input id="importInput" type="file" accept="application/json,.json"></label>
+      <div class="field-label lyrics-label">
+        <label for="lyricsText">كلمات القصيدة <span class="optional">اختياري</span></label>
+        <textarea id="lyricsText" rows="5" placeholder="الصق أبيات القصيدة هنا إن كانت متوفرة لديك…&#10;&#10;إن لم تكن لديك، اترك الحقل فارغاً."></textarea>
+        <small>لن نطلب منك كتابة الشروح أو معاني المفردات أو وصف المشاهد.</small>
       </div>
-      <p class="small-note">الملفات تحفظ محلياً في متصفحك. لا تُرفع إلى خادم.</p>
+
+      <div class="field-label">
+        <label for="projectTitle">اسم المشروع <span class="optional">اختياري</span></label>
+        <input id="projectTitle" type="text" placeholder="مثلاً: معلّقة طرفة بن العبد">
+      </div>
+
+      <button id="startBtn" class="button button-gold button-wide" disabled>حفظ المصدر وبدء المشروع <span>←</span></button>
+      <p class="privacy-note"><span>◆</span> يُحفظ الملف المختار على هذا الجهاز. لا ترفع مواد خاصة أو حساسة إذا لم تكن ترغب في تخزينها محلياً.</p>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </section>
-    <footer>المُصوِّر الشعري <span>•</span> الإصدار التأسيسي 0.2</footer>
+
+    <section class="panel progress-panel" id="projectPanel" hidden>
+      <div class="panel-heading">
+        <div><span class="step">02</span><div><h2>مراحل صناعة الفيديو</h2><p id="projectStatus">تم حفظ مصدر المشروع على هذا الجهاز.</p></div></div>
+        <span class="save-state">مشروع محفوظ</span>
+      </div>
+      <ol class="pipeline">
+        <li class="done"><span>✓</span><div><strong>استقبال المصدر وحفظه</strong><small>تم حفظ بيانات المصدر محلياً.</small></div></li>
+        <li><span>2</span><div><strong>تفريغ الصوت ومراجعة الأبيات</strong><small>استخراج النص والتحقق من اكتمال القصيدة.</small></div></li>
+        <li><span>3</span><div><strong>الفهم والشرح الأدبي</strong><small>شرح الأبيات والمفردات والصور البلاغية والسياق.</small></div></li>
+        <li><span>4</span><div><strong>ابتكار المشاهد السينمائية</strong><small>تصميم الصور والمقاطع بما يلائم معنى كل بيت.</small></div></li>
+        <li><span>5</span><div><strong>المزامنة وإخراج الفيديو</strong><small>الحفاظ على التسجيل كاملاً وترتيب الأبيات دون إسقاط.</small></div></li>
+      </ol>
+      <div class="notice"><strong>تنبيه صريح:</strong> هذه النسخة تحفظ المصدر وتجهّز سجل المشروع فقط. محركات التفريغ والتحليل وتوليد الصور والفيديو وتصدير MP4 لم تُربط بعد؛ لن ندّعي أن الفيديو أُنتج قبل تنفيذ هذه المراحل واختبارها.</div>
+      <div class="saved-source" id="savedSource"></div>
+      <button id="newProjectBtn" class="button button-outline button-wide">إنشاء مشروع آخر</button>
+    </section>
+
+    <footer>المُصوِّر الشعري <span>•</span> نسخة تطويرية</footer>
   </main>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
 </html>
