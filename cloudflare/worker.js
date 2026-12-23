@@ -68,24 +68,26 @@ export default {
       };
       upstreamUrl = API + "/v1/chat/completions";
     } else if (url.pathname === "/image" && request.method === "POST") {
+      if (env.ENABLE_IMAGE !== "true") return json({ error: "توليد الصور متوقف احترازياً حتى نتأكد من أن حسابك يتيحه مجاناً." }, 402);
       const input = await request.json().catch(() => null);
       if (!input || typeof input.prompt !== "string" || input.prompt.length < 5 || input.prompt.length > 4000) {
         return json({ error: "وصف الصورة غير صالح." }, 400);
       }
-      body = { model: "agnes-image-2.1-flash", prompt: input.prompt, n: 1, size: "1024x1024" };
+      body = { model: "agnes-image-2.5-flash", prompt: input.prompt, n: 1, size: "2K", ratio: "16:9", response_format: "url" };
       upstreamUrl = API + "/v1/images/generations";
     } else if (url.pathname === "/video" && request.method === "POST") {
+      if (env.ENABLE_VIDEO !== "true") return json({ error: "توليد الفيديو متوقف احترازياً حتى نتأكد من أن حسابك يتيحه مجاناً." }, 402);
       const input = await request.json().catch(() => null);
       if (!input || typeof input.prompt !== "string" || input.prompt.length < 5 || input.prompt.length > 4000) {
         return json({ error: "وصف الفيديو غير صالح." }, 400);
       }
-      body = { model: "agnes-video-v2.0", prompt: input.prompt, height: 720, width: 1280, num_frames: 81, frame_rate: 24 };
+      body = { model: "agnes-video-2.5-flash", prompt: input.prompt, mode: "text", seconds: "5", size: "720P", aspect_ratio: "16:9", n: 1 };
       upstreamUrl = API + "/v1/videos";
     } else if (url.pathname === "/video/status" && request.method === "GET") {
       const videoId = url.searchParams.get("video_id") || "";
       if (!/^[A-Za-z0-9_-]{4,200}$/.test(videoId)) return json({ error: "معرّف الفيديو غير صالح." }, 400);
       method = "GET";
-      upstreamUrl = API + "/agnesapi?video_id=" + encodeURIComponent(videoId);
+      upstreamUrl = API + "/agnesapi?video_id=" + encodeURIComponent(videoId) + "&model_name=agnes-video-2.5-flash";
     } else {
       return json({ error: "المسار غير معروف." }, 404);
     }
