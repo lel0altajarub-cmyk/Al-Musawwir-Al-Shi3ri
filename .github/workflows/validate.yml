@@ -16,7 +16,9 @@ jobs:
         run: node --check app.js
       - name: Check transcription worker syntax
         run: node --input-type=module --check < transcriber.worker.js
+      - name: Check Cloudflare AI proxy syntax
+        run: node --input-type=module --check < cloudflare/worker.js
       - name: Validate web app manifest
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
       - name: Check required app files
-        run: test -s index.html && test -s styles.css && test -s transcriber.worker.js
+        run: test -s index.html && test -s styles.css && test -s transcriber.worker.js && test -s cloudflare/worker.js && test -s cloudflare/SETUP.md
