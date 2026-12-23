@@ -2,7 +2,7 @@
   "use strict";
   const DB="musawwir-intake-v1", STORE="projects", KEY="current";
   const $=id=>document.getElementById(id);
-  let selectedFile=null, savedProject=null, worker=null, busy=false;
+  let selectedFile=null, savedProject=null, worker=null, busy=false, mediaPreviewUrl=null;
 
   function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
   async function storeValue(value){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(value,KEY);tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};});}
@@ -28,6 +28,16 @@
 
   function showProject(p){
     $("projectPanel").hidden=false;
+    const preview=$("mediaPreview");
+    preview.replaceChildren();
+    preview.hidden=!p.sourceBlob;
+    if(mediaPreviewUrl){URL.revokeObjectURL(mediaPreviewUrl);mediaPreviewUrl=null;}
+    if(p.sourceBlob){
+      mediaPreviewUrl=URL.createObjectURL(p.sourceBlob);
+      const media=document.createElement(p.sourceType==="video"?"video":"audio");
+      media.controls=true;media.preload="metadata";media.src=mediaPreviewUrl;
+      preview.append(media);
+    }
     $("projectStatus").textContent="تم حفظ المصدر. "+(p.transcriptionStatus==="done"?"اكتمل التفريغ الأولي؛ النص يحتاج مراجعة.":"يمكنك بدء استخراج النص.");
     const source=p.sourceType==="youtube"?"رابط يوتيوب محفوظ: "+p.youtubeUrl:"الملف: "+p.sourceName+" ("+p.sourceType+")";
     $("savedSource").textContent=source;
@@ -146,7 +156,7 @@
   $("newProjectBtn").addEventListener("click",async()=>{
     if(!confirm("إنشاء مشروع جديد؟ سيُحذف سجل المشروع الحالي من هذا المتصفح."))return;
     try{await clearValue();}catch(error){toast("تعذّر حذف المشروع السابق.");return;}
-    savedProject=null;selectedFile=null;$("sourceFile").value="";$("youtubeUrl").value="";$("lyricsText").value="";$("projectTitle").value="";$("fileName").textContent="لم يتم اختيار ملف بعد";$("projectPanel").hidden=true;$("engineProgress").hidden=true;refresh();window.scrollTo({top:0,behavior:"smooth"});
+    savedProject=null;selectedFile=null;if(mediaPreviewUrl){URL.revokeObjectURL(mediaPreviewUrl);mediaPreviewUrl=null;}$("mediaPreview").replaceChildren();$("mediaPreview").hidden=true;$("sourceFile").value="";$("youtubeUrl").value="";$("lyricsText").value="";$("projectTitle").value="";$("fileName").textContent="لم يتم اختيار ملف بعد";$("projectPanel").hidden=true;$("engineProgress").hidden=true;refresh();window.scrollTo({top:0,behavior:"smooth"});
   });
 
   (async()=>{
