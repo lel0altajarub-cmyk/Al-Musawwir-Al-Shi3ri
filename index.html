@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#211b17">
+  <meta name="description" content="المصوّر الشعري — مساحة لإعداد القصائد ومشاهدها الصوتية والبصرية">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>المُصوِّر الشعري</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">م</span><div><h1>المُصوِّر الشعري</h1><p>من القصيدة إلى مشهدٍ يُروى</p></div></div>
+    <button id="newProjectBtn" class="button button-outline">＋ قصيدة جديدة</button>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <span class="eyebrow">استوديو القصيدة</span>
+      <h2>اصنع للبيت الشعري مشهده.</h2>
+      <p>أدخل القصيدة وتسجيلها، ثم اربط كل بيت بمعناه ومشهده وتوقيته. تُحفظ أعمالك على هذا الجهاز.</p>
+    </section>
+
+    <section class="panel project-panel">
+      <div class="section-heading"><div><span class="step">01</span><h2>بيانات القصيدة</h2></div><span class="save-state" id="saveState">محفوظ محلياً</span></div>
+      <div class="fields">
+        <label>عنوان القصيدة<input id="poemTitle" placeholder="مثلاً: معلّقة طرفة بن العبد"></label>
+        <label>الشاعر<input id="poetName" placeholder="اسم الشاعر"></label>
+      </div>
+      <label class="full-label">التسجيل الصوتي الأصلي
+        <input id="audioInput" type="file" accept="audio/*">
+      </label>
+      <audio id="audioPlayer" controls hidden></audio>
+      <p class="hint">لن نقتطع التسجيل أو نعدّله. أضفه هنا للاستماع إليه أثناء ترتيب الأبيات.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><span class="step">02</span><h2>أبيات القصيدة</h2></div><span id="verseCount" class="count">0 أبيات</span></div>
+      <p class="hint">أضف الأبيات بالترتيب كما وردت في القصيدة. يمكنك تعديلها لاحقاً.</p>
+      <div id="versesList" class="verses-list"></div>
+      <button id="addVerseBtn" class="button button-gold button-wide">＋ إضافة بيت</button>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><span class="step">03</span><h2>مشهد كل بيت</h2></div></div>
+      <p class="hint">اختر البيت، ثم أضف شرحاً ومفردات ومشهداً بصرياً وتوقيت ظهوره.</p>
+      <div id="sceneEditor" class="scene-editor empty-state">أضف بيتاً أولاً حتى تبدأ بإعداد مشهده.</div>
+    </section>
+
+    <section class="panel tools-panel">
+      <div class="section-heading"><div><span class="step">04</span><h2>حفظ المشروع ونقله</h2></div></div>
+      <p class="hint">يمكنك تنزيل نسخة احتياطية من القصيدة وملفاتها المرفقة، ثم استيرادها لاحقاً على هذا الجهاز أو جهاز آخر.</p>
+      <div class="action-row">
+        <button id="exportBtn" class="button button-gold">تنزيل نسخة المشروع</button>
+        <label class="button button-outline file-button">استيراد مشروع<input id="importInput" type="file" accept="application/json,.json"></label>
+      </div>
+      <p class="small-note">الملفات تحفظ محلياً في متصفحك. لا تُرفع إلى خادم.</p>
+    </section>
+    <footer>المُصوِّر الشعري <span>•</span> الإصدار التأسيسي 0.2</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
