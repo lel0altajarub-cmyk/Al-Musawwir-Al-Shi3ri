@@ -17,19 +17,15 @@
     </a>
     <span class="local-tag"><i></i> مساحة عملك</span>
   </header>
-
   <main class="shell">
     <section class="hero">
       <span class="eyebrow">استوديو صناعة الفيديو الشعري</span>
       <h1>قصيدتك تستحقّ<br><em>أن تُرى كما تُسمَع.</em></h1>
-      <p>أرسل التسجيل أو الفيديو، أو ضع رابط المقطع. أضف كلمات القصيدة إن كانت لديك؛ وسنجهّز مساحة العمل لبقية مراحل الإنتاج.</p>
+      <p>أرسل التسجيل أو الفيديو، أو ضع رابط المقطع. أضف كلمات القصيدة إن كانت لديك؛ وسيتولى النظام بقية مراحل التجهيز قدر ما تسمح به الإمكانات المتاحة.</p>
     </section>
 
     <section class="panel intake-panel">
-      <div class="panel-heading">
-        <div><span class="step">01</span><div><h2>أرسل مصدر القصيدة</h2><p>اختر طريقة واحدة لإرسال المصدر.</p></div></div>
-      </div>
-
+      <div class="panel-heading"><div><span class="step">01</span><div><h2>أرسل مصدر القصيدة</h2><p>اختر طريقة واحدة لإرسال المصدر.</p></div></div></div>
       <label class="upload-zone" for="sourceFile" id="uploadZone">
         <span class="upload-icon">＋</span>
         <strong>اضغط لاختيار ملف صوتي أو فيديو</strong>
@@ -37,46 +33,53 @@
         <span class="file-name" id="fileName">لم يتم اختيار ملف بعد</span>
         <input id="sourceFile" type="file" accept="audio/*,video/*">
       </label>
-
       <div class="or-divider"><span>أو</span></div>
-
       <label class="field-label" for="youtubeUrl">رابط يوتيوب
         <input id="youtubeUrl" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=...">
       </label>
-
       <div class="field-label lyrics-label">
         <label for="lyricsText">كلمات القصيدة <span class="optional">اختياري</span></label>
         <textarea id="lyricsText" rows="5" placeholder="الصق أبيات القصيدة هنا إن كانت متوفرة لديك…&#10;&#10;إن لم تكن لديك، اترك الحقل فارغاً."></textarea>
         <small>لن نطلب منك كتابة الشروح أو معاني المفردات أو وصف المشاهد.</small>
       </div>
-
-      <div class="field-label">
-        <label for="projectTitle">اسم المشروع <span class="optional">اختياري</span></label>
-        <input id="projectTitle" type="text" placeholder="مثلاً: معلّقة طرفة بن العبد">
-      </div>
-
+      <div class="field-label"><label for="projectTitle">اسم المشروع <span class="optional">اختياري</span></label><input id="projectTitle" type="text" placeholder="مثلاً: معلّقة طرفة بن العبد"></div>
       <button id="startBtn" class="button button-gold button-wide" disabled>حفظ المصدر وبدء المشروع <span>←</span></button>
-      <p class="privacy-note"><span>◆</span> يُحفظ الملف المختار على هذا الجهاز. لا ترفع مواد خاصة أو حساسة إذا لم تكن ترغب في تخزينها محلياً.</p>
+      <p class="privacy-note"><span>◆</span> الملف يُحفظ محلياً على جهازك، ولا يُرسل إلى خادم التفريغ.</p>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </section>
 
     <section class="panel progress-panel" id="projectPanel" hidden>
       <div class="panel-heading">
-        <div><span class="step">02</span><div><h2>مراحل صناعة الفيديو</h2><p id="projectStatus">تم حفظ مصدر المشروع على هذا الجهاز.</p></div></div>
+        <div><span class="step">02</span><div><h2>مراحل صناعة الفيديو</h2><p id="projectStatus">تم حفظ مصدر المشروع.</p></div></div>
         <span class="save-state">مشروع محفوظ</span>
       </div>
       <ol class="pipeline">
-        <li class="done"><span>✓</span><div><strong>استقبال المصدر وحفظه</strong><small>تم حفظ بيانات المصدر محلياً.</small></div></li>
-        <li><span>2</span><div><strong>تفريغ الصوت ومراجعة الأبيات</strong><small>استخراج النص والتحقق من اكتمال القصيدة.</small></div></li>
-        <li><span>3</span><div><strong>الفهم والشرح الأدبي</strong><small>شرح الأبيات والمفردات والصور البلاغية والسياق.</small></div></li>
-        <li><span>4</span><div><strong>ابتكار المشاهد السينمائية</strong><small>تصميم الصور والمقاطع بما يلائم معنى كل بيت.</small></div></li>
-        <li><span>5</span><div><strong>المزامنة وإخراج الفيديو</strong><small>الحفاظ على التسجيل كاملاً وترتيب الأبيات دون إسقاط.</small></div></li>
+        <li class="done"><span>✓</span><div><strong>استقبال المصدر وحفظه</strong><small>تم حفظ المصدر محلياً.</small></div></li>
+        <li id="stageTranscript"><span>2</span><div><strong>تفريغ الصوت ومراجعة الأبيات</strong><small>استخراج النص آلياً مع توقيتات تقريبية.</small></div></li>
+        <li id="stageAnalysis"><span>3</span><div><strong>الفهم والشرح الأدبي</strong><small>شرح الأبيات والمفردات والصور البلاغية والسياق.</small></div></li>
+        <li id="stageScenes"><span>4</span><div><strong>ابتكار المشاهد السينمائية</strong><small>تصميم الصور والمقاطع بما يلائم معنى كل بيت.</small></div></li>
+        <li id="stageExport"><span>5</span><div><strong>المزامنة وإخراج الفيديو</strong><small>الحفاظ على التسجيل كاملاً وترتيب الأبيات دون إسقاط.</small></div></li>
       </ol>
-      <div class="notice"><strong>تنبيه صريح:</strong> هذه النسخة تحفظ المصدر وتجهّز سجل المشروع فقط. محركات التفريغ والتحليل وتوليد الصور والفيديو وتصدير MP4 لم تُربط بعد؛ لن ندّعي أن الفيديو أُنتج قبل تنفيذ هذه المراحل واختبارها.</div>
       <div class="saved-source" id="savedSource"></div>
+
+      <section class="transcription-box" id="transcriptionSection" hidden>
+        <div class="subheading"><h3>تفريغ القصيدة من التسجيل</h3><span class="local-engine">محلي على جهازك</span></div>
+        <p class="transcription-intro">يستخدم التطبيق نموذج Whisper متعدد اللغات للتعرف على العربية. يُنزّل النموذج مرة واحدة ثم يُخزّن في المتصفح. قد يكون التفريغ غير دقيق، خصوصاً مع الإلقاء الشعري؛ لذلك لا نعتبره نصاً نهائياً قبل مراجعته.</p>
+        <div class="engine-progress" id="engineProgress" hidden><div class="progress-track"><span id="progressFill"></span></div><p id="engineStatus" role="status">جارٍ التحضير…</p></div>
+        <button id="transcribeBtn" class="button button-gold button-wide">ابدأ استخراج الأبيات من الصوت</button>
+        <label class="field-label transcript-label" for="transcriptText">النص المستخرج / نصك المرفق
+          <textarea id="transcriptText" rows="9" placeholder="سيظهر النص المستخرج هنا…"></textarea>
+        </label>
+        <div class="transcript-actions">
+          <button id="saveTranscriptBtn" class="button button-outline">حفظ النص ومتابعة المراجعة</button>
+          <button id="copyTranscriptBtn" class="button button-outline">نسخ النص</button>
+        </div>
+        <p class="transcript-note" id="transcriptNote">لم يُستخرج النص بعد.</p>
+      </section>
+
+      <div class="notice"><strong>حدود هذه المرحلة:</strong> التفريغ المحلي أصبح متاحاً للملفات الصوتية والمرئية التي يستطيع المتصفح استخراج صوتها. أما التحليل الأدبي وتوليد الصور والفيديو والمونتاج، فهي مراحل لاحقة لم تُربط بعد. رابط يوتيوب يُحفظ كمرجع فقط؛ لا نسحب محتواه من يوتيوب تلقائياً.</div>
       <button id="newProjectBtn" class="button button-outline button-wide">إنشاء مشروع آخر</button>
     </section>
-
     <footer>المُصوِّر الشعري <span>•</span> نسخة تطويرية</footer>
   </main>
   <script src="app.js"></script>
